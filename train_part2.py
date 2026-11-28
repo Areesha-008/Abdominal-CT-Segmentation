@@ -18,7 +18,7 @@ import random
 
 import yaml
 
-from dataset import SliceDataset
+from dataset_part2 import SliceDataset
 from features import extra_channels
 from losses import CSSNetLoss
 from metrics import dice_iou

@@ -15,7 +15,7 @@ from tqdm import tqdm
 
 import yaml
 
-from dataset import ORGANS, VolumeDataset, resize_image, resize_label
+from dataset_part2 import ORGANS, VolumeDataset, resize_image, resize_label
 from features import extra_channels, extract_features
 from metrics import dice_iou
 from swin_unet import SwinUnet

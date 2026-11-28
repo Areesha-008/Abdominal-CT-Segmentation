@@ -13,8 +13,6 @@ from scipy import ndimage
 from scipy.ndimage import zoom
 from torch.utils.data import Dataset
 
-from features import extract_features
-
 ORGANS = ["aorta", "gallbladder", "kidney_left", "kidney_right", "liver", "pancreas", "spleen", "stomach"]
 
 
@@ -64,13 +62,12 @@ class RandomGenerator(object):
 class SliceDataset(Dataset):
     """Train or val slices. Train uses the released augmentation; val only resizes."""
 
-    def __init__(self, data_root, list_dir, split, img_size, limit=None, preprocess=None, feature=None):
+    def __init__(self, data_root, list_dir, split, img_size, limit=None, preprocess=None):
         assert split in ("train", "val")
         self.preprocess = preprocess
         self.names = read_list(list_dir, f"{split}.txt")[:limit]
         self.dir = os.path.join(data_root, "train")
         self.img_size = img_size
-        self.feature = None if feature in (None, "none") else feature
         self.augment = RandomGenerator(output_size=[img_size, img_size]) if split == "train" else None
 
     def __len__(self):
@@ -82,14 +79,8 @@ class SliceDataset(Dataset):
         if self.preprocess is not None:
             image = self.preprocess(image)  # before augmentation/resize, same as for test volumes
         if self.augment is not None:
-            sample = self.augment({"image": image, "label": label})
-        else:
-            sample = {"image": resize_image(image, self.img_size)[None], "label": resize_label(label, self.img_size).astype(np.int64)}
-        if self.feature:
-            img = sample["image"]
-            plane = img[0].numpy() if torch.is_tensor(img) else np.asarray(img)[0]
-            sample["extra"] = torch.from_numpy(extract_features(plane, self.feature))
-        return sample
+            return self.augment({"image": image, "label": label})
+        return {"image": resize_image(image, self.img_size)[None], "label": resize_label(label, self.img_size).astype(np.int64)}
 
 
 class VolumeDataset(Dataset):
