@@ -1,0 +1,22 @@
+# Partner A (Musa) — Part 2. Same split, loss, seed, and epoch budget as Part 1.
+# img_size is 224 because Swin-T uses window 7 (224/32 = 7).
+data_root: data/Synapse
+list_dir: lists
+img_size: 224
+num_classes: 9
+batch_size: 8
+max_epochs: 20
+early_stop_patience: 5
+early_stop_min_delta: 0.0
+base_lr: 0.0003
+weight_decay: 0.0001
+lr_schedule: poly
+topk_threshold: 0.8
+seed: 1234
+num_workers: 2
+pretrained: true          # ImageNet Swin-T via timm (Swin-UNet as commonly used)
+feature: none             # none | gabor | lbp  (CLI overrides this)
+overlay_slices:
+  - [case0008, 70]
+  - [case0022, 45]
+  - [case0036, 95]
