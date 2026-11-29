@@ -47,7 +47,9 @@ class WithFeatures(torch.utils.data.Dataset):
     def __getitem__(self, i):
         s = self.base[i]
         if self.fn is not None:
-            s["hc"] = torch.from_numpy(self.fn(s["image"][0].numpy()))
+            img = s["image"]                                   # tensor (train) or ndarray (val)
+            img = img.numpy() if torch.is_tensor(img) else np.asarray(img)
+            s["hc"] = torch.from_numpy(self.fn(img[0].astype(np.float32)))
         return s
 
 
