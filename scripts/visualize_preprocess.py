@@ -4,10 +4,13 @@ Runs every config in --configs on the same slices and writes one PNG per config:
   preprocess_examples_exp2.png (CLAHE), preprocess_examples_exp3.png (unsharp)
 
 Press Run in VS Code, or:
-  python visualize_preprocess.py --configs config_exp2.yaml config_exp3.yaml --data_root "C:/path/to/cv_dataset"
+  python scripts/visualize_preprocess.py --configs configs/config_exp2.yaml configs/config_exp3.yaml --out_dir report/figures --data_root data/Synapse
 """
 import argparse
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -15,7 +18,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-from preprocess import build_preprocess
+from src.preprocess import build_preprocess
 
 
 def load_config(path):
@@ -55,10 +58,10 @@ def make_figure(cfg_path, data_root, n, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--configs", nargs="+", default=["config_exp2.yaml", "config_exp3.yaml"])
-    ap.add_argument("--data_root", default="C:/Users/User/Downloads/cv_dataset")
+    ap.add_argument("--configs", nargs="+", default=["configs/config_exp2.yaml", "configs/config_exp3.yaml"])
+    ap.add_argument("--data_root", default="data/Synapse")
     ap.add_argument("--n", type=int, default=3)
-    ap.add_argument("--out_dir", default=".")
+    ap.add_argument("--out_dir", default="report/figures")
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
     for c in a.configs:

@@ -2,9 +2,9 @@
 import numpy as np
 import torch
 
-from dataset import ORGANS, VolumeDataset, resize_image, resize_label
-from dataset import SliceDataset as _SliceDataset
-from features import extract_features
+from .dataset import ORGANS, VolumeDataset, resize_image, resize_label
+from .dataset import SliceDataset as _SliceDataset
+from .features import extract_features
 
 __all__ = ["ORGANS", "SliceDataset", "VolumeDataset", "resize_image", "resize_label"]
 
