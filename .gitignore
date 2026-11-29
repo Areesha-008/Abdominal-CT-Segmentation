@@ -4,3 +4,7 @@ docs/*.pdf
 runs/
 __pycache__/
 *.pth
+TransUNet_src/
+weights/
+*.pth
+smoke/
