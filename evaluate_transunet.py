@@ -1,4 +1,7 @@
-"""python evaluate_transunet.py --config config.yaml --run runs_transunet/run1 --feature none|hog|edge"""
+"""Evaluate a Part 2 TransUNet run on the 12 test volumes.
+
+    python evaluate_transunet.py --config configs/config_part2.yaml --feature none --run runs/part2/transunet
+"""
 import argparse, json, os
 import matplotlib
 matplotlib.use("Agg")
@@ -7,10 +10,10 @@ import numpy as np
 import torch
 from tqdm import tqdm
 
-from common import load_config
-from dataset import ORGANS, VolumeDataset, resize_image, resize_label
-from metrics import dice_iou
-from p2_transunet import TransUNetHybrid, FEATURES
+from src.common import load_config
+from src.dataset import ORGANS, VolumeDataset, resize_image, resize_label
+from src.metrics import dice_iou
+from src.p2_transunet import TransUNetHybrid, FEATURES
 
 
 @torch.no_grad()
@@ -38,7 +41,7 @@ def save_overlay(image, gt, pred, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--config", default="configs/config_part2.yaml")
     ap.add_argument("--run", required=True)
     ap.add_argument("--feature", default="none", choices=list(FEATURES))
     ap.add_argument("--weights", default="weights/R50+ViT-B_16.npz")
