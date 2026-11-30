@@ -1,6 +1,6 @@
 """Evaluate a checkpoint on the 12 test volumes; write results.json and overlay PNGs.
 
-    python evaluate.py --config config.yaml --run runs/exp1
+    python evaluate.py --config configs/config.yaml --run runs/part1/exp1
 """
 import argparse
 import json
@@ -13,15 +13,15 @@ import numpy as np
 import torch
 from tqdm import tqdm
 
-from common import build_model, load_config, predict_volume
-from dataset import ORGANS, VolumeDataset
-from preprocess import build_preprocess
-from metrics import dice_iou
+from src.common import build_model, load_config, predict_volume
+from src.dataset import ORGANS, VolumeDataset
+from src.preprocess import build_preprocess
+from src.metrics import dice_iou
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--config", default="configs/config.yaml")
     ap.add_argument("--run", required=True, help="run folder containing best.pth")
     ap.add_argument("--checkpoint", default="best.pth")
     ap.add_argument("--limit", type=int, default=None, help="only the first N test volumes (smoke test)")

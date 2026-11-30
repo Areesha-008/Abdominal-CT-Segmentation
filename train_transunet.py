@@ -1,15 +1,20 @@
-"""python train_transunet.py --config config.yaml --out runs_transunet/run1 --feature none|hog|edge"""
+"""Part 2 training: TransUNet with optional HOG/edge fusion.
+
+    python train_transunet.py --config configs/config_part2.yaml --feature none --out runs/part2/transunet
+    python train_transunet.py --config configs/config_part2.yaml --feature hog --out runs/part2/transunet_hog
+    python train_transunet.py --config configs/config_part2.yaml --feature edge --out runs/part2/transunet_edge
+"""
 import argparse, json, os, time
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from common import load_config, set_seed
-from dataset import SliceDataset
-from losses import CSSNetLoss
-from metrics import dice_iou
-from p2_transunet import TransUNetHybrid, WithFeatures, FEATURES
+from src.common import load_config, set_seed
+from src.dataset import SliceDataset
+from src.losses import CSSNetLoss
+from src.metrics import dice_iou
+from src.p2_transunet import TransUNetHybrid, WithFeatures, FEATURES
 
 
 def get_hc(batch, device):
@@ -32,7 +37,7 @@ def validate(model, dl, num_classes, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--config", default="configs/config_part2.yaml")
     ap.add_argument("--out", required=True)
     ap.add_argument("--feature", default="none", choices=list(FEATURES))
     ap.add_argument("--weights", default="weights/R50+ViT-B_16.npz")

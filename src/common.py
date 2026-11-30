@@ -6,10 +6,11 @@ import numpy as np
 import torch
 import yaml
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "CSSNet"))
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(_ROOT, "CSSNet"))
 from networks.Seg import CONFIGS, MLPmedical  # noqa: E402
 
-from dataset import resize_image, resize_label  # noqa: E402
+from .dataset import resize_image, resize_label  # noqa: E402
 
 
 def load_config(path):

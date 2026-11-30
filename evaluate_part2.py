@@ -1,6 +1,6 @@
 """Evaluate a Part 2 Swin-UNet run on the 12 test volumes.
 
-    python evaluate_part2.py --config config_part2.yaml --feature none --run runs/part2_swin
+    python evaluate_part2.py --config configs/config_part2.yaml --feature none --run runs/part2/swin
 """
 import argparse
 import json
@@ -15,10 +15,10 @@ from tqdm import tqdm
 
 import yaml
 
-from dataset_part2 import ORGANS, VolumeDataset, resize_image, resize_label
-from features import extra_channels, extract_features
-from metrics import dice_iou
-from swin_unet import SwinUnet
+from src.dataset_part2 import ORGANS, VolumeDataset, resize_image, resize_label
+from src.features import extra_channels, extract_features
+from src.metrics import dice_iou
+from src.swin_unet import SwinUnet
 
 
 def load_config(path):
@@ -28,7 +28,7 @@ def load_config(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config_part2.yaml")
+    ap.add_argument("--config", default="configs/config_part2.yaml")
     ap.add_argument("--run", required=True)
     ap.add_argument("--feature", default=None)
     ap.add_argument("--checkpoint", default="best.pth")

@@ -1,10 +1,10 @@
 .venv/
 data/
 docs/*.pdf
-runs/
 __pycache__/
 *.pth
+runs/part2/_smoke_*/
 TransUNet_src/
+transunet/
 weights/
-*.pth
 smoke/

@@ -1,8 +1,8 @@
 """Part 2 training: Swin-UNet with optional Gabor/LBP fusion.
 
-    python train_part2.py --config config_part2.yaml --feature none --out runs/part2_swin
-    python train_part2.py --config config_part2.yaml --feature gabor --out runs/part2_swin_gabor
-    python train_part2.py --config config_part2.yaml --feature lbp --out runs/part2_swin_lbp
+    python train_part2.py --config configs/config_part2.yaml --feature none --out runs/part2/swin
+    python train_part2.py --config configs/config_part2.yaml --feature gabor --out runs/part2/swin_gabor
+    python train_part2.py --config configs/config_part2.yaml --feature lbp --out runs/part2/swin_lbp
 """
 import argparse
 import json
@@ -18,11 +18,11 @@ import random
 
 import yaml
 
-from dataset_part2 import SliceDataset
-from features import extra_channels
-from losses import CSSNetLoss
-from metrics import dice_iou
-from swin_unet import SwinUnet
+from src.dataset_part2 import SliceDataset
+from src.features import extra_channels
+from src.losses import CSSNetLoss
+from src.metrics import dice_iou
+from src.swin_unet import SwinUnet
 
 
 def load_config(path):
@@ -41,7 +41,7 @@ def set_seed(seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config_part2.yaml")
+    ap.add_argument("--config", default="configs/config_part2.yaml")
     ap.add_argument("--out", required=True)
     ap.add_argument("--feature", default=None, help="none | gabor | lbp")
     ap.add_argument("--limit", type=int, default=None)

@@ -1,6 +1,6 @@
 """Train the CSSNet baseline on Synapse.
 
-    python train.py --config config.yaml --out runs/exp1
+    python train.py --config configs/config.yaml --out runs/part1/exp1
 """
 import argparse
 import json
@@ -12,16 +12,16 @@ import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from common import build_model, load_config, set_seed
-from dataset import SliceDataset
-from preprocess import build_preprocess
-from losses import CSSNetLoss
-from metrics import dice_iou
+from src.common import build_model, load_config, set_seed
+from src.dataset import SliceDataset
+from src.preprocess import build_preprocess
+from src.losses import CSSNetLoss
+from src.metrics import dice_iou
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--config", default="configs/config.yaml")
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=None, help="use only the first N slices (smoke test)")
     ap.add_argument("--max_epochs", type=int, default=None, help="override config (smoke test)")

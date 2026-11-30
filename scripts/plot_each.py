@@ -4,10 +4,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
 RUNS = [
-    ("Exp 1 baseline", "runs/log1", "fig2_exp1.png"),
-    ("Exp 2 CLAHE",    "runs/log2", "fig6_exp2.png"),
-    ("Exp 3 unsharp",  "runs/log3", "fig9_exp3.png"),
+    ("Exp 1 baseline", "runs/part1/exp1/log", "report/figures/curve-plots_exp1.png"),
+    ("Exp 2 CLAHE",    "runs/part1/exp2/log", "report/figures/curve-plots_exp2.png"),
+    ("Exp 3 unsharp",  "runs/part1/exp3/log", "report/figures/curve-plots_exp3.png"),
 ]
 
 def find_file(base):
