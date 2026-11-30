@@ -40,11 +40,13 @@ def main():
     ap.add_argument("--max_epochs", type=int, default=None)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--data_root", default=None)
+    ap.add_argument("--lr", type=float, default=None, help="override base_lr")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     if args.max_epochs: cfg["max_epochs"] = args.max_epochs
     if args.data_root: cfg["data_root"] = args.data_root
+    if args.lr: cfg["base_lr"] = args.lr
     set_seed(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     os.makedirs(args.out, exist_ok=True)
